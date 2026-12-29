@@ -190,7 +190,7 @@ const SONGS = [
   { id: 'a-ghaba',   group: 'kids', label: 'أغاني رياض أطفال', title: 'الغابة ٢', dur: 52, src: 'assets/audio/a-ghaba.m4a' },
   { id: 'a-rua',     group: 'kids', label: 'أغاني رياض أطفال', title: 'رؤى', dur: 128, src: 'assets/audio/a-rua.m4a' },
   { id: 'a-rawdah',  group: 'kids', label: 'أغاني رياض أطفال', title: 'روضة أم وسيم', dur: 218, src: 'assets/audio/a-rawdah.m4a' },
-  { id: 'a-nasheed', group: 'kids', label: 'أغاني رياض أطفال', title: 'نشيد اقرأ', dur: 124, src: 'assets/audio/a-nasheed.m4a' },
+  { id: 'a-nasheed', group: 'nasheed', label: 'نشيد إسلامي', title: 'نشيد اقرأ', dur: 124, src: 'assets/audio/a-nasheed.m4a' },
   { id: 'o-roh',     group: 'own', label: 'من شغله', title: 'لسة فينا الروح', dur: 363, src: 'assets/audio/o-roh.m4a' },
   { id: 'o-omr',     group: 'own', label: 'من شغله', title: 'العمر', dur: 187, src: 'assets/audio/o-omr.m4a' },
   { id: 'o-hal',     group: 'own', label: 'من شغله', title: 'حال الدنيا', dur: 165, src: 'assets/audio/o-hal.m4a' },
@@ -224,7 +224,7 @@ function songRow(s) {
 }
 
 function renderSongs() {
-  const lists = { kids: 'songList', own: 'ownList', other: 'otherList', music: 'musicList', jingle: 'jingleList' };
+  const lists = { kids: 'songList', nasheed: 'nasheedList', own: 'ownList', other: 'otherList', music: 'musicList', jingle: 'jingleList' };
   Object.keys(lists).forEach((g) => {
     const el = document.getElementById(lists[g]);
     if (el) el.innerHTML = SONGS.filter((s) => s.group === g).map(songRow).join('');
