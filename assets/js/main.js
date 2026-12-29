@@ -14,10 +14,58 @@ const CATS = {
 
 const WORKS = [
   {
-    id: 'film-ya-waladi', title: 'يا ولدي… لما تكبر', cat: 'story', dur: '٥:٣٣',
-    role: 'فكرة وسيناريو وتعليق صوتي', wide: true, featured: true,
-    desc: 'فيلم شخصي عن جيل كامل: طفولة بداية الألفينات، سنوات الحرب، وبعدها الأبوة. مونولوج واحد بصوت واحد، وخمس دقايق ونص من السرد المتصل.',
-    video: V('film-ya-waladi'), poster: P('film-ya-waladi'),
+    id: 'tawoos-soap', title: 'صابونة الطاووس', cat: 'ads', dur: '٢٤ ث', wide: true,
+    featured: true, role: 'تصوير وتنفيذ',
+    desc: 'إعلان منتج غسيل بتصوير واقعي في حوش بيت سوداني، مع كلام متحرك على الشاشة عن مميزات المنتج.',
+    video: V('tawoos-soap'), poster: P('tawoos-soap'),
+  },
+  {
+    id: 'workshop', title: 'جولة تصنيع — ورشة أثاث ومفروشات', cat: 'content', dur: '٤٩ ث',
+    featured: true, role: 'تصوير ومونتاج',
+    desc: 'فوتاج واقعي من جوّه ورشة: أقمشة، خياطة، ستائر، وأثاث جاهز — محتوى «ورا الكواليس» لعميل بيبني ثقة.',
+    video: V('workshop'), poster: P('workshop'),
+  },
+  {
+    id: 'ghazil-shea', title: 'إعلان زبدة الشيا — غزيل', cat: 'ads', dur: '٤١ ث',
+    role: 'إنتاج وتنفيذ', featured: true,
+    desc: 'إعلان منتج طبيعي: أم وبنتها في البيت، شجرة الشيا في السافانا، ثم صف المنتجات. هوك عاطفي قبل ظهور المنتج، وتعليق صوتي نسائي.',
+    video: V('ghazil-shea'), poster: P('ghazil-shea'),
+  },
+  {
+    id: 'ghazil-products', title: 'غزيل — سبوت المنتجات', cat: 'ads', dur: '٣٩ ث',
+    featured: true, role: 'إنتاج وتنفيذ',
+    desc: 'سبوت منتج نضيف لخط الليمون والفراولة: إضاءة ناعمة وكادرات ثابتة، بدون فوتاج حقيقي.',
+    video: V('ghazil-products'), poster: P('ghazil-products'),
+  },
+  {
+    id: 'arabi-bank', title: 'عربي واضح — تحديث البيانات في موقع البنك', cat: 'explain', dur: '٣:٤٧',
+    featured: true, role: 'فكرة وتنفيذ',
+    desc: 'دليل مصوّر خطوة بخطوة لتحديث البيانات البنكية أونلاين: تسجيل دخول، ملء النموذج، رسالة تأكيد — كله جوا موبايل مرسوم.',
+    video: V('arabi-bank'), poster: P('arabi-bank'),
+  },
+  {
+    id: 'arabi-receipt', title: 'عربي واضح — إيصال تحويل مزيف', cat: 'explain', dur: '١:١٦',
+    role: 'فكرة وتنفيذ', featured: true,
+    desc: 'قصة قصيرة عن صاحب بقالة بيستلم إيصال تحويل مزيف وبيتصرف على أساسه. المشكلة بسيناريو مش بتحذير مباشر — وده اللي بيوصل.',
+    video: V('arabi-receipt'), poster: P('arabi-receipt'),
+  },
+  {
+    id: 'arabi-id', title: 'عربي واضح — احتيال الرقم القومي', cat: 'explain', dur: '٣٣ ث',
+    role: 'فكرة وتنفيذ',
+    desc: 'تحذير من رسالة احتيال بطلب بيانات بمناسبة «رقم قومي جديد». مشكلة، دليل، تحذير، في نص دقيقة.',
+    video: V('arabi-id'), poster: P('arabi-id'),
+  },
+  {
+    id: 'marah-colors', title: 'شلة مرح — مغامرة الألوان', cat: 'kids', dur: '٢:٠٦',
+    role: 'فكرة وإنتاج', wide: true, featured: true,
+    desc: 'أغنية أطفال كاملة: قوس قزح، تفاحة، بالونات، ملعب، وشاطئ. شخصيات ثلاثية الأبعاد ثابتة وأغنية بدرس عن الألوان.',
+    video: V('marah-colors'), poster: P('marah-colors'),
+  },
+  {
+    id: 'marah-letter', title: 'شلة مرح — حرف الباء', cat: 'kids', dur: '٢:٢١',
+    role: 'فكرة وإنتاج', wide: true,
+    desc: 'أغنية تعليمية لحرف الباء: شخصيات ثابتة، باب، بطة، وبالون — والحرف بيطلع على ستاند متوهج مع كل مقطع.',
+    video: V('marah-letter'), poster: P('marah-letter'),
   },
   {
     id: 'sd-launch', title: 'فيلم افتتاح سودان ديجيتال — ٧ ديسمبر', cat: 'content', dur: '١:٠١',
@@ -41,30 +89,6 @@ const WORKS = [
     ],
   },
   {
-    id: 'ghazil-shea', title: 'إعلان زبدة الشيا — غزيل', cat: 'ads', dur: '٤١ ث',
-    role: 'إنتاج وتنفيذ', featured: true,
-    desc: 'إعلان منتج طبيعي: أم وبنتها في البيت، شجرة الشيا في السافانا، ثم صف المنتجات. هوك عاطفي قبل ظهور المنتج، وتعليق صوتي نسائي.',
-    video: V('ghazil-shea'), poster: P('ghazil-shea'),
-  },
-  {
-    id: 'marah-colors', title: 'شلة مرح — مغامرة الألوان', cat: 'kids', dur: '٢:٠٦',
-    role: 'فكرة وإنتاج', wide: true, featured: true,
-    desc: 'أغنية أطفال كاملة: قوس قزح، تفاحة، بالونات، ملعب، وشاطئ. شخصيات ثلاثية الأبعاد ثابتة وأغنية بدرس عن الألوان.',
-    video: V('marah-colors'), poster: P('marah-colors'),
-  },
-  {
-    id: 'arabi-receipt', title: 'عربي واضح — إيصال تحويل مزيف', cat: 'explain', dur: '١:١٦',
-    role: 'فكرة وتنفيذ', featured: true,
-    desc: 'قصة قصيرة عن صاحب بقالة بيستلم إيصال تحويل مزيف وبيتصرف على أساسه. المشكلة بسيناريو مش بتحذير مباشر — وده اللي بيوصل.',
-    video: V('arabi-receipt'), poster: P('arabi-receipt'),
-  },
-  {
-    id: 'sd-mistakes', title: 'سودان ديجيتال — ٣ أخطاء بتضر صفحتك', cat: 'content', dur: '٢٥ ث',
-    role: 'فكرة وتنفيذ — سودان ديجيتال',
-    desc: 'أقصر فيديو في السلسلة: تلات أخطاء شائعة، ودعوة مباشرة بكلمة مفتاحية. مصمم للوصول السريع.',
-    video: V('sd-mistakes'), poster: P('sd-mistakes'),
-  },
-  {
     id: 'vizora-reel', title: 'أول تلاتة ثواني', cat: 'motion', dur: '٣٣ ث',
     role: 'فكرة وصوت وتنفيذ',
     desc: 'ريل تعليمي عن أول ٣ ثواني في الإعلان: لازم فيها مشكلة أو نتيجة أو حاجة غريبة. بصوت معاذ وباللهجة السودانية.',
@@ -83,40 +107,10 @@ const WORKS = [
     video: V('mstravel'), poster: P('mstravel'),
   },
   {
-    id: 'ghazil-products', title: 'غزيل — سبوت المنتجات', cat: 'ads', dur: '٣٩ ث',
-    role: 'إنتاج وتنفيذ',
-    desc: 'سبوت منتج نضيف لخط الليمون والفراولة: إضاءة ناعمة وكادرات ثابتة، بدون فوتاج حقيقي.',
-    video: V('ghazil-products'), poster: P('ghazil-products'),
-  },
-  {
-    id: 'tawoos-soap', title: 'صابونة الطاووس', cat: 'ads', dur: '٢٤ ث', wide: true,
-    role: 'تصوير وتنفيذ',
-    desc: 'إعلان منتج غسيل بتصوير واقعي في حوش بيت سوداني، مع كلام متحرك على الشاشة عن مميزات المنتج.',
-    video: V('tawoos-soap'), poster: P('tawoos-soap'),
-  },
-  {
-    id: 'arabi-id', title: 'عربي واضح — احتيال الرقم القومي', cat: 'explain', dur: '٣٣ ث',
-    role: 'فكرة وتنفيذ',
-    desc: 'تحذير من رسالة احتيال بطلب بيانات بمناسبة «رقم قومي جديد». مشكلة، دليل، تحذير، في نص دقيقة.',
-    video: V('arabi-id'), poster: P('arabi-id'),
-  },
-  {
-    id: 'arabi-bank', title: 'عربي واضح — تحديث البيانات في موقع البنك', cat: 'explain', dur: '٣:٤٧',
-    role: 'فكرة وتنفيذ',
-    desc: 'دليل مصوّر خطوة بخطوة لتحديث البيانات البنكية أونلاين: تسجيل دخول، ملء النموذج، رسالة تأكيد — كله جوا موبايل مرسوم.',
-    video: V('arabi-bank'), poster: P('arabi-bank'),
-  },
-  {
     id: 'chatgpt-canva', title: 'ربط ChatGPT بـ Canva للتصميم', cat: 'explain', dur: '١:١٠',
     role: 'إعداد وتنفيذ',
     desc: 'درس عملي: ربط الأداتين، وفايدة الربط، وديمو تصميم إعلان عطر من الفكرة للتصميم على الشاشة.',
     video: V('chatgpt-canva'), poster: P('chatgpt-canva'),
-  },
-  {
-    id: 'marah-letter', title: 'شلة مرح — حرف الباء', cat: 'kids', dur: '٢:٢١',
-    role: 'فكرة وإنتاج', wide: true,
-    desc: 'أغنية تعليمية لحرف الباء: شخصيات ثابتة، باب، بطة، وبالون — والحرف بيطلع على ستاند متوهج مع كل مقطع.',
-    video: V('marah-letter'), poster: P('marah-letter'),
   },
   {
     id: 'hosh-urjuha', title: 'حوش الحكايات — الأرجوحة', cat: 'kids', dur: '٢:٠٠',
@@ -131,10 +125,16 @@ const WORKS = [
     video: V('hosh-tabaq'), poster: P('hosh-tabaq'),
   },
   {
-    id: 'workshop', title: 'جولة تصنيع — ورشة أثاث ومفروشات', cat: 'content', dur: '٤٩ ث',
-    role: 'تصوير ومونتاج',
-    desc: 'فوتاج واقعي من جوّه ورشة: أقمشة، خياطة، ستائر، وأثاث جاهز — محتوى «ورا الكواليس» لعميل بيبني ثقة.',
-    video: V('workshop'), poster: P('workshop'),
+    id: 'sd-mistakes', title: 'سودان ديجيتال — ٣ أخطاء بتضر صفحتك', cat: 'content', dur: '٢٥ ث',
+    role: 'فكرة وتنفيذ — سودان ديجيتال',
+    desc: 'أقصر فيديو في السلسلة: تلات أخطاء شائعة، ودعوة مباشرة بكلمة مفتاحية. مصمم للوصول السريع.',
+    video: V('sd-mistakes'), poster: P('sd-mistakes'),
+  },
+  {
+    id: 'film-ya-waladi', title: 'يا ولدي… لما تكبر', cat: 'story', dur: '٥:٣٣',
+    role: 'فكرة وسيناريو وتعليق صوتي', wide: true, featured: true,
+    desc: 'فيلم شخصي عن جيل كامل: طفولة بداية الألفينات، سنوات الحرب، وبعدها الأبوة. مونولوج واحد بصوت واحد، وخمس دقايق ونص من السرد المتصل.',
+    video: V('film-ya-waladi'), poster: P('film-ya-waladi'),
   },
 ];
 
