@@ -182,6 +182,118 @@ const VOICE = [
     video: 'assets/voice/v-letter.mp4', poster: 'assets/voiceposter/v-letter.jpg' },
 ];
 
+/* ---------- audio player (voice gallery) ---------- */
+const SONGS = [
+  { id: 'a-ajyal',   title: 'أجيال النهضة', dur: 116, src: 'assets/audio/a-ajyal.m4a' },
+  { id: 'a-amira',   title: 'الأميرة', dur: 102, src: 'assets/audio/a-amira.m4a' },
+  { id: 'a-ala',     title: 'العلا', dur: 114, src: 'assets/audio/a-ala.m4a' },
+  { id: 'a-ghaba',   title: 'الغابة ٢', dur: 52, src: 'assets/audio/a-ghaba.m4a' },
+  { id: 'a-rua',     title: 'رؤى', dur: 128, src: 'assets/audio/a-rua.m4a' },
+  { id: 'a-rawdah',  title: 'روضة أم وسيم', dur: 218, src: 'assets/audio/a-rawdah.m4a' },
+  { id: 'a-nasheed', title: 'نشيد اقرأ', dur: 124, src: 'assets/audio/a-nasheed.m4a' },
+];
+
+const audioEl = new Audio();
+audioEl.preload = 'none';
+let curSong = null;
+
+const arNum = (v) => String(v).replace(/[0-9]/g, (d) => '٠١٢٣٤٥٦٧٨٩'[d]);
+function fmtTime(sec) {
+  if (!isFinite(sec) || sec < 0) sec = 0;
+  const m = Math.floor(sec / 60);
+  const s = Math.floor(sec % 60);
+  return arNum(m) + ':' + arNum(String(s).padStart(2, '0'));
+}
+
+function songRow(s) {
+  return '<li class="song" data-song="' + s.id + '">' +
+    '<button class="song-btn" type="button" aria-label="تشغيل ' + s.title + '"><span class="song-ico">▶</span></button>' +
+    '<div class="song-main">' +
+      '<div class="song-top"><b class="song-title">' + s.title + '</b><span class="song-time">' + fmtTime(s.dur) + '</span></div>' +
+      '<div class="song-bar" role="slider" tabindex="0" aria-label="شريط التقدم"><span class="song-fill"></span></div>' +
+    '</div></li>';
+}
+
+function renderSongs() {
+  const el = document.getElementById('songList');
+  if (!el) return;
+  el.innerHTML = SONGS.map(songRow).join('');
+}
+
+function songEls(id) {
+  const row = document.querySelector('[data-song="' + id + '"]');
+  if (!row) return null;
+  return {
+    row: row,
+    ico: row.querySelector('.song-ico'),
+    time: row.querySelector('.song-time'),
+    fill: row.querySelector('.song-fill'),
+    btn: row.querySelector('.song-btn'),
+  };
+}
+
+function paintSong() {
+  if (!curSong) return;
+  const e = songEls(curSong.id);
+  if (!e) return;
+  const dur = (audioEl.duration && isFinite(audioEl.duration)) ? audioEl.duration : curSong.dur;
+  const pct = dur ? Math.min(100, (audioEl.currentTime / dur) * 100) : 0;
+  e.fill.style.width = pct + '%';
+  e.time.textContent = fmtTime(audioEl.currentTime) + ' / ' + fmtTime(dur);
+}
+
+audioEl.addEventListener('timeupdate', paintSong);
+audioEl.addEventListener('loadedmetadata', paintSong);
+audioEl.addEventListener('play', function () {
+  if (!curSong) return;
+  const e = songEls(curSong.id);
+  if (e) { e.row.classList.add('active'); e.ico.textContent = '❚❚'; e.btn.setAttribute('aria-label', 'إيقاف ' + curSong.title); }
+});
+audioEl.addEventListener('pause', function () {
+  if (!curSong) return;
+  const e = songEls(curSong.id);
+  if (e) { e.ico.textContent = '▶'; e.btn.setAttribute('aria-label', 'تشغيل ' + curSong.title); }
+});
+audioEl.addEventListener('ended', function () {
+  if (!curSong) return;
+  const e = songEls(curSong.id);
+  if (e) { e.row.classList.remove('active'); e.ico.textContent = '▶'; e.time.textContent = fmtTime(curSong.dur); e.fill.style.width = '0%'; }
+});
+
+function playSong(s) {
+  if (curSong && curSong.id !== s.id) {
+    const prev = songEls(curSong.id);
+    if (prev) { prev.row.classList.remove('active'); prev.ico.textContent = '▶'; prev.fill.style.width = '0%'; }
+  }
+  curSong = s;
+  audioEl.src = s.src;
+  audioEl.load();
+  const p = audioEl.play();
+  if (p && p.catch) p.catch(function () {});
+}
+
+document.addEventListener('click', function (ev) {
+  const row = ev.target.closest('[data-song]');
+  if (!row) return;
+  const s = SONGS.find(function (x) { return x.id === row.dataset.song; });
+  if (!s) return;
+  const bar = ev.target.closest('.song-bar');
+  if (bar && curSong && curSong.id === s.id && isFinite(audioEl.duration)) {
+    const r = bar.getBoundingClientRect();
+    const ratio = Math.min(1, Math.max(0, (ev.clientX - r.left) / r.width));
+    audioEl.currentTime = ratio * audioEl.duration;
+    paintSong();
+    return;
+  }
+  if (curSong && curSong.id === s.id && !audioEl.paused) { audioEl.pause(); return; }
+  if (curSong && curSong.id === s.id && audioEl.paused && audioEl.currentTime > 0) {
+    const p = audioEl.play();
+    if (p && p.catch) p.catch(function () {});
+    return;
+  }
+  playSong(s);
+});
+
 /* ---------- render ---------- */
 const byId = (id) => WORKS.find((w) => w.id === id) || VOICE.find((v) => v.id === id);
 const grid = document.getElementById('grid');
@@ -357,6 +469,7 @@ setTimeout(() => document.querySelectorAll('.reveal:not(.in)').forEach((el) => e
 renderFilters();
 render();
 renderVoice();
+renderSongs();
 renderProjects();
 observeReveals();
 filtersEl.addEventListener('click', (e) => {
