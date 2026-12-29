@@ -36,7 +36,7 @@ const WORKS = [
   {
     id: 'ghazil-products', title: 'غزيل — سبوت المنتجات', cat: 'ads', dur: '٣٩ ث',
     featured: true, role: 'إنتاج وتنفيذ',
-    desc: 'سبوت منتج نضيف لخط الليمون والفراولة: إضاءة ناعمة وكادرات ثابتة، من غير فوتاج حقيقي.',
+    desc: 'سبوت منتج نضيف لخط الليمون والفراولة: إضاءة ناعمة وكادرات ثابتة، من غير لقطات حقيقية.',
     video: V('ghazil-products'), poster: P('ghazil-products'),
   },
   {
