@@ -96,6 +96,7 @@ p{margin:0 0 1em}
 .about-card li::before{content:"";position:absolute;right:0;top:10px;width:7px;height:7px;border-radius:50%;background:var(--gold)}
 
 /* skills */
+.skills-note{color:#a3a29a;font-size:.98rem;max-width:54ch;margin:-10px 0 26px;line-height:1.8}
 .skills-grid{display:grid;gap:14px;grid-template-columns:1fr}
 .skill{
   background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:20px;
