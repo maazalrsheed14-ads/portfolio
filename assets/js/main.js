@@ -122,7 +122,7 @@ const WORKS = [
   },
   {
     id: 'samha-qaalu', title: 'السمحة قالو', cat: 'story', dur: '٤:٤٩',
-    role: 'سيناريو ومشاهد',
+    role: 'سيناريو ومشاهد', wide: true,
     desc: 'معاذ جاب القصة الحقيقية للأغنية وحوّلها لسيناريو ومشاهد متزامنة مع الأغنية. الأغنية «السمحة قالو» للراحل مصطفى سيد أحمد.',
     video: V('samha-qaalu'), poster: P('samha-qaalu'),
   },
@@ -150,33 +150,6 @@ const PROJECTS = [
     desc: 'سلسلة رسوم ثلاثية الأبعاد وأغاني تعليمية للأطفال: حروف وألوان، بشخصيات ثابتة وأغاني أصلية.',
     items: ['marah-colors', 'marah-letter'],
   },
-];
-
-const VOICE = [
-  { id: 'v-ya-waladi', title: 'مونولوج «يا ولدي»', cat: 'vo', dur: '٠:٤٠',
-    desc: 'مقطع من مونولوج فيلم «يا ولدي»: «زمان كان أجمل…».',
-    video: 'assets/voice/v-ya-waladi.mp4', poster: 'assets/voiceposter/v-ya-waladi.jpg' },
-  { id: 'v-reel3s', title: 'أول ٣ ثواني', cat: 'vo', dur: '٠:٣٠',
-    desc: 'شرح سوداني لأول ٣ ثواني في الإعلان: مشكلة، نتيجة، أو حاجة غريبة.',
-    video: 'assets/voice/v-reel3s.mp4', poster: 'assets/voiceposter/v-reel3s.jpg' },
-  { id: 'v-arabi-bank', title: 'عربي واضح — البنك', cat: 'vo', dur: '٠:٤٥',
-    desc: 'مقطع من شرح تحديث البيانات البنكية خطوة بخطوة.',
-    video: 'assets/voice/v-arabi-bank.mp4', poster: 'assets/voiceposter/v-arabi-bank.jpg' },
-  { id: 'v-arabi-receipt', title: 'عربي واضح — الإيصال', cat: 'vo', dur: '٠:٤٢',
-    desc: 'مقطع من شرح الإيصال المزيف والفرق بينو وبين الأصلي.',
-    video: 'assets/voice/v-arabi-receipt.mp4', poster: 'assets/voiceposter/v-arabi-receipt.jpg' },
-  { id: 'v-tawoos', title: 'صابونة الطاووس', cat: 'vo', dur: '٠:٢٤',
-    desc: 'تعليق سوداني على مشاهد الغسيل، والكلام على الشاشة بيكمل الفكرة.',
-    video: 'assets/voice/v-tawoos.mp4', poster: 'assets/voiceposter/v-tawoos.jpg' },
-  { id: 'v-ghazil', title: 'غزيل — زبدة الشيا', cat: 'vo', dur: '٠:٤١',
-    desc: 'تعليق صوتي نسائي على مشاهد الأم والبنت وشجرة الشيا.',
-    video: 'assets/voice/v-ghazil.mp4', poster: 'assets/voiceposter/v-ghazil.jpg' },
-  { id: 'v-colors', title: 'مغامرة الألوان', cat: 'vsong', dur: '٠:٤٥',
-    desc: 'مقطع من أغنية الألوان: أحمر، أصفر، أزرق، أخضر.',
-    video: 'assets/voice/v-colors.mp4', poster: 'assets/voiceposter/v-colors.jpg' },
-  { id: 'v-letter', title: 'حرف الباء', cat: 'vsong', dur: '٠:٤٥',
-    desc: 'مقطع من أغنية حرف الباء: باب، بالون، بطة.',
-    video: 'assets/voice/v-letter.mp4', poster: 'assets/voiceposter/v-letter.jpg' },
 ];
 
 /* ---------- audio player (voice gallery) ---------- */
@@ -222,7 +195,7 @@ function songRow(s) {
     '<button class="song-btn" type="button" aria-label="تشغيل ' + s.title + '"><span class="song-ico">▶</span></button>' +
     '<div class="song-main">' +
       '<div class="song-top"><b class="song-title">' + s.title + '</b><span class="song-right"><span class="song-label">' + s.label + '</span><span class="song-time">' + fmtTime(s.dur) + '</span></span></div>' +
-      '<div class="song-bar" role="slider" tabindex="0" aria-label="شريط التقدم"><span class="song-fill"></span></div>' +
+      '<div class="song-bar" role="slider" tabindex="0" aria-label="شريط التقدم" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span class="song-fill"></span></div>' +
     '</div></li>';
 }
 
@@ -254,6 +227,8 @@ function paintSong() {
   const pct = dur ? Math.min(100, (audioEl.currentTime / dur) * 100) : 0;
   e.fill.style.width = pct + '%';
   e.time.textContent = fmtTime(audioEl.currentTime) + ' / ' + fmtTime(dur);
+  const bar = e.row.querySelector('.song-bar');
+  if (bar) bar.setAttribute('aria-valuenow', String(Math.round(pct)));
 }
 
 audioEl.addEventListener('timeupdate', paintSong);
@@ -294,7 +269,8 @@ document.addEventListener('click', function (ev) {
   const bar = ev.target.closest('.song-bar');
   if (bar && curSong && curSong.id === s.id && isFinite(audioEl.duration)) {
     const r = bar.getBoundingClientRect();
-    const ratio = Math.min(1, Math.max(0, (ev.clientX - r.left) / r.width));
+    const rtl = getComputedStyle(bar).direction === 'rtl';
+    const ratio = Math.min(1, Math.max(0, (rtl ? (r.right - ev.clientX) : (ev.clientX - r.left)) / r.width));
     audioEl.currentTime = ratio * audioEl.duration;
     paintSong();
     return;
@@ -309,7 +285,7 @@ document.addEventListener('click', function (ev) {
 });
 
 /* ---------- render ---------- */
-const byId = (id) => WORKS.find((w) => w.id === id) || VOICE.find((v) => v.id === id);
+const byId = (id) => WORKS.find((w) => w.id === id);
 const grid = document.getElementById('grid');
 const filtersEl = document.getElementById('filters');
 const projectsList = document.getElementById('projectsList');
@@ -326,7 +302,7 @@ function cardHTML(w) {
     </div>
     <div class="card-body">
       <h3>${w.title}</h3>
-      <p>${w.desc.split('. ')[0]}.</p>
+      <p>${w.desc.split('. ')[0].replace(/\.+$/,'')}.</p>
       <div class="card-meta">
         <span class="chip">${CATS[w.cat]}</span>
         <span class="meta-line">${w.dur}${w.role ? " · " + w.role : ""}</span>
@@ -351,11 +327,6 @@ function renderFilters() {
     const n = k === 'all' ? WORKS.length : k === 'featured' ? WORKS.filter((w) => w.featured).length : WORKS.filter((w) => w.cat === k).length;
     return `<button class="filter${k === activeCat ? ' active' : ''}" data-cat="${k}">${label} <b style="opacity:.55;font-weight:400">${n}</b></button>`;
   }).join('');
-}
-
-function renderVoice() {
-  const el = document.getElementById('voiceGrid');
-  if (el) { el.innerHTML = VOICE.map(cardHTML).join(''); observeReveals(); }
 }
 
 function renderProjects() {
@@ -385,7 +356,11 @@ let epIndex = 0;
 
 function setFallback(src) {
   const el = document.getElementById('videoFallback');
-  if (el) el.innerHTML = `لو الفيديو ما اشتغل، <a href="${src}" target="_blank" rel="noopener">افتحو من هنا</a>`;
+  if (!el) return;
+  el.hidden = true;
+  el.innerHTML = `لو الفيديو ما اشتغل، <a href="${src}" target="_blank" rel="noopener">افتحو من هنا</a>`;
+  const v = modalPlayer.querySelector('video');
+  if (v) v.addEventListener('error', function () { el.hidden = false; }, { once: true });
 }
 
 function openWork(id) {
@@ -406,7 +381,7 @@ function openWork(id) {
     modalNav.style.display = 'grid';
     modalNav.style.gridTemplateColumns = 'repeat(2,1fr)';
   } else {
-    const list = VOICE.includes(w) ? VOICE : currentList;
+    const list = currentList;
     const idx = list.findIndex((x) => x.id === id);
     const prev = list[idx - 1], next = list[idx + 1];
     modalNav.innerHTML = `${prev ? `<button data-open="${prev.id}">→ السابق</button>` : ''}${next ? `<button data-open="${next.id}">التالي ←</button>` : ''}`;
@@ -431,6 +406,14 @@ function closeModal() {
 document.getElementById('modalClose').addEventListener('click', closeModal);
 modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && modal.classList.contains('open')) closeModal(); });
+
+document.addEventListener('keydown', (e) => {
+  if (e.key !== 'Enter' && e.key !== ' ' && e.key !== 'Spacebar') return;
+  if (!e.target || !e.target.closest) return;
+  const t = e.target.closest('[data-open],[data-song]');
+  if (!t) return;
+  if (t.dataset.open) { e.preventDefault(); openWork(t.dataset.open); }
+});
 
 document.addEventListener('click', (e) => {
   const open = e.target.closest('[data-open]');
@@ -482,7 +465,6 @@ setTimeout(() => document.querySelectorAll('.reveal:not(.in)').forEach((el) => e
 /* ---------- boot ---------- */
 renderFilters();
 render();
-renderVoice();
 renderSongs();
 renderProjects();
 observeReveals();
@@ -493,6 +475,10 @@ filtersEl.addEventListener('click', (e) => {
   filtersEl.querySelectorAll('.filter').forEach((f) => f.classList.toggle('active', f === b));
   render();
 });
+
+// hero counter follows the real number of works
+const wc = document.getElementById('workCount');
+if (wc) wc.textContent = arNum(WORKS.length);
 
 // deep link to a work: #work-<id>
 const deep = location.hash.match(/^#work-(.+)$/);
