@@ -184,13 +184,17 @@ const VOICE = [
 
 /* ---------- audio player (voice gallery) ---------- */
 const SONGS = [
-  { id: 'a-ajyal',   title: 'أجيال النهضة', dur: 116, src: 'assets/audio/a-ajyal.m4a' },
-  { id: 'a-amira',   title: 'الأميرة', dur: 102, src: 'assets/audio/a-amira.m4a' },
-  { id: 'a-ala',     title: 'العلا', dur: 114, src: 'assets/audio/a-ala.m4a' },
-  { id: 'a-ghaba',   title: 'الغابة ٢', dur: 52, src: 'assets/audio/a-ghaba.m4a' },
-  { id: 'a-rua',     title: 'رؤى', dur: 128, src: 'assets/audio/a-rua.m4a' },
-  { id: 'a-rawdah',  title: 'روضة أم وسيم', dur: 218, src: 'assets/audio/a-rawdah.m4a' },
-  { id: 'a-nasheed', title: 'نشيد اقرأ', dur: 124, src: 'assets/audio/a-nasheed.m4a' },
+  { id: 'a-ajyal',   group: 'kids', label: 'أغاني رياض أطفال', title: 'أجيال النهضة', dur: 116, src: 'assets/audio/a-ajyal.m4a' },
+  { id: 'a-amira',   group: 'kids', label: 'أغاني رياض أطفال', title: 'الأميرة', dur: 102, src: 'assets/audio/a-amira.m4a' },
+  { id: 'a-ala',     group: 'kids', label: 'أغاني رياض أطفال', title: 'العلا', dur: 114, src: 'assets/audio/a-ala.m4a' },
+  { id: 'a-ghaba',   group: 'kids', label: 'أغاني رياض أطفال', title: 'الغابة ٢', dur: 52, src: 'assets/audio/a-ghaba.m4a' },
+  { id: 'a-rua',     group: 'kids', label: 'أغاني رياض أطفال', title: 'رؤى', dur: 128, src: 'assets/audio/a-rua.m4a' },
+  { id: 'a-rawdah',  group: 'kids', label: 'أغاني رياض أطفال', title: 'روضة أم وسيم', dur: 218, src: 'assets/audio/a-rawdah.m4a' },
+  { id: 'a-nasheed', group: 'kids', label: 'أغاني رياض أطفال', title: 'نشيد اقرأ', dur: 124, src: 'assets/audio/a-nasheed.m4a' },
+  { id: 'j-garnier', group: 'jingle', label: 'جنجل إعلاني', title: 'جنجل إعلان — غارنييه', dur: 45, src: 'assets/audio/j-garnier.m4a' },
+  { id: 'j-barakat', group: 'jingle', label: 'أغنية إعلانية', title: 'بركات قاسم', dur: 154, src: 'assets/audio/j-barakat.m4a' },
+  { id: 'j-nile',    group: 'jingle', label: 'جنجل موسيقي', title: 'مطعم النيل', dur: 60, src: 'assets/audio/j-nile.m4a' },
+  { id: 'j-ms',      group: 'jingle', label: 'أغنية إعلانية', title: 'إم إس للسفر والسياحة', dur: 113, src: 'assets/audio/j-ms.m4a' },
 ];
 
 const audioEl = new Audio();
@@ -209,15 +213,16 @@ function songRow(s) {
   return '<li class="song" data-song="' + s.id + '">' +
     '<button class="song-btn" type="button" aria-label="تشغيل ' + s.title + '"><span class="song-ico">▶</span></button>' +
     '<div class="song-main">' +
-      '<div class="song-top"><b class="song-title">' + s.title + '</b><span class="song-time">' + fmtTime(s.dur) + '</span></div>' +
+      '<div class="song-top"><b class="song-title">' + s.title + '</b><span class="song-right"><span class="song-label">' + s.label + '</span><span class="song-time">' + fmtTime(s.dur) + '</span></span></div>' +
       '<div class="song-bar" role="slider" tabindex="0" aria-label="شريط التقدم"><span class="song-fill"></span></div>' +
     '</div></li>';
 }
 
 function renderSongs() {
-  const el = document.getElementById('songList');
-  if (!el) return;
-  el.innerHTML = SONGS.map(songRow).join('');
+  const kids = document.getElementById('songList');
+  const jingles = document.getElementById('jingleList');
+  if (kids) kids.innerHTML = SONGS.filter((s) => s.group === 'kids').map(songRow).join('');
+  if (jingles) jingles.innerHTML = SONGS.filter((s) => s.group === 'jingle').map(songRow).join('');
 }
 
 function songEls(id) {
