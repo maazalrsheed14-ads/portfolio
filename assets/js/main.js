@@ -68,6 +68,12 @@ const WORKS = [
     video: V('marah-letter'), poster: P('marah-letter'),
   },
   {
+    id: 'marah-tabaq', title: 'شلة مرح — طبق صغير', cat: 'kids', dur: '٣:٠٨',
+    role: 'فكرة وإنتاج', wide: true,
+    desc: 'حكاية بابكر البعته أمه بطبق جبنة سخنة لجارتهم أمونة، وأكلو في الطريق. أغنية سودانية للأطفال بتعلّم الصدق والكرم، برسوم ثنائية الأبعاد وأغنية كاملة.',
+    video: V('marah-tabaq'), poster: P('marah-tabaq'),
+  },
+  {
     id: 'sd-launch', title: 'فيلم افتتاح — ٧ ديسمبر', cat: 'content', dur: '١:٠١',
     role: 'فكرة وتنفيذ', featured: true,
     desc: 'فيلم إطلاق بيبدأ بسؤال «ماذا لو…»، وبعدها الفريق نفسه في الشغل، وينتهي بكارت العلامة. موشن جرافيك مع فوتاج حقيقي في دقيقة واحدة.',
@@ -146,7 +152,7 @@ const PROJECTS = [
   {
     title: 'شلة مرح — أغاني وأطفال', tag: 'مشروعي',
     desc: 'سلسلة رسوم ثلاثية الأبعاد وأغاني تعليمية للأطفال: حروف وألوان، بشخصيات ثابتة وأغاني أصلية.',
-    items: ['marah-colors', 'marah-letter'],
+    items: ['marah-colors', 'marah-letter', 'marah-tabaq'],
   },
 ];
 
