@@ -10,6 +10,8 @@ const CATS = {
   explain: 'شرح وتوعية',
   kids: 'رسوم وأطفال',
   story: 'أغاني وقصص',
+  vo: 'تعليق صوتي',
+  vsong: 'أغنية بصوت AI',
 };
 
 const WORKS = [
@@ -150,8 +152,38 @@ const PROJECTS = [
   },
 ];
 
+const VOICE = [
+  { id: 'v-ya-waladi', title: 'مونولوج «يا ولدي»', cat: 'vo', dur: '٠:٤٠',
+    desc: 'مقطع من مونولوج فيلم «يا ولدي»: «زمان كان أجمل…».',
+    video: 'assets/voice/v-ya-waladi.mp4', poster: 'assets/voiceposter/v-ya-waladi.jpg' },
+  { id: 'v-reel3s', title: 'أول ٣ ثواني', cat: 'vo', dur: '٠:٣٠',
+    desc: 'شرح سوداني لأول ٣ ثواني في الإعلان: مشكلة، نتيجة، أو حاجة غريبة.',
+    video: 'assets/voice/v-reel3s.mp4', poster: 'assets/voiceposter/v-reel3s.jpg' },
+  { id: 'v-arabi-bank', title: 'عربي واضح — البنك', cat: 'vo', dur: '٠:٤٥',
+    desc: 'مقطع من شرح تحديث البيانات البنكية خطوة بخطوة.',
+    video: 'assets/voice/v-arabi-bank.mp4', poster: 'assets/voiceposter/v-arabi-bank.jpg' },
+  { id: 'v-arabi-receipt', title: 'عربي واضح — الإيصال', cat: 'vo', dur: '٠:٤٢',
+    desc: 'مقطع من شرح الإيصال المزيف والفرق بينو وبين الأصلي.',
+    video: 'assets/voice/v-arabi-receipt.mp4', poster: 'assets/voiceposter/v-arabi-receipt.jpg' },
+  { id: 'v-tawoos', title: 'صابونة الطاووس', cat: 'vo', dur: '٠:٢٤',
+    desc: 'تعليق سوداني على مشاهد الغسيل، والكلام على الشاشة بيكمل الفكرة.',
+    video: 'assets/voice/v-tawoos.mp4', poster: 'assets/voiceposter/v-tawoos.jpg' },
+  { id: 'v-ghazil', title: 'غزيل — زبدة الشيا', cat: 'vo', dur: '٠:٤١',
+    desc: 'تعليق صوتي نسائي على مشاهد الأم والبنت وشجرة الشيا.',
+    video: 'assets/voice/v-ghazil.mp4', poster: 'assets/voiceposter/v-ghazil.jpg' },
+  { id: 'v-sunprotek', title: 'Sunprotek', cat: 'vo', dur: '٠:٤٥',
+    desc: 'تعليق إعلاني لواقي الشمس.',
+    video: 'assets/voice/v-sunprotek.mp4', poster: 'assets/voiceposter/v-sunprotek.jpg' },
+  { id: 'v-colors', title: 'مغامرة الألوان', cat: 'vsong', dur: '٠:٤٥',
+    desc: 'مقطع من أغنية الألوان: أحمر، أصفر، أزرق، أخضر.',
+    video: 'assets/voice/v-colors.mp4', poster: 'assets/voiceposter/v-colors.jpg' },
+  { id: 'v-letter', title: 'حرف الباء', cat: 'vsong', dur: '٠:٤٥',
+    desc: 'مقطع من أغنية حرف الباء: باب، بالون، بطة.',
+    video: 'assets/voice/v-letter.mp4', poster: 'assets/voiceposter/v-letter.jpg' },
+];
+
 /* ---------- render ---------- */
-const byId = (id) => WORKS.find((w) => w.id === id);
+const byId = (id) => WORKS.find((w) => w.id === id) || VOICE.find((v) => v.id === id);
 const grid = document.getElementById('grid');
 const filtersEl = document.getElementById('filters');
 const projectsList = document.getElementById('projectsList');
@@ -171,7 +203,7 @@ function cardHTML(w) {
       <p>${w.desc.split('. ')[0]}.</p>
       <div class="card-meta">
         <span class="chip">${CATS[w.cat]}</span>
-        <span class="meta-line">${w.dur} · ${w.role}</span>
+        <span class="meta-line">${w.dur}${w.role ? " · " + w.role : ""}</span>
       </div>
     </div>
   </article>`;
@@ -193,6 +225,11 @@ function renderFilters() {
     const n = k === 'all' ? WORKS.length : k === 'featured' ? WORKS.filter((w) => w.featured).length : WORKS.filter((w) => w.cat === k).length;
     return `<button class="filter${k === activeCat ? ' active' : ''}" data-cat="${k}">${label} <b style="opacity:.55;font-weight:400">${n}</b></button>`;
   }).join('');
+}
+
+function renderVoice() {
+  const el = document.getElementById('voiceGrid');
+  if (el) { el.innerHTML = VOICE.map(cardHTML).join(''); observeReveals(); }
 }
 
 function renderProjects() {
@@ -235,7 +272,7 @@ function openWork(id) {
   setFallback(src);
   modalCat.textContent = CATS[w.cat];
   modalTitle.textContent = w.title;
-  modalMeta.textContent = `${w.dur} · ${w.role}`;
+  modalMeta.textContent = `${w.dur}${w.role ? ' · ' + w.role : ''}`;
   modalDesc.textContent = w.desc;
   if (w.episodes) {
     modalNav.innerHTML = w.episodes.map((e, i) =>
@@ -243,8 +280,9 @@ function openWork(id) {
     modalNav.style.display = 'grid';
     modalNav.style.gridTemplateColumns = 'repeat(2,1fr)';
   } else {
-    const idx = currentList.findIndex((x) => x.id === id);
-    const prev = currentList[idx - 1], next = currentList[idx + 1];
+    const list = VOICE.includes(w) ? VOICE : currentList;
+    const idx = list.findIndex((x) => x.id === id);
+    const prev = list[idx - 1], next = list[idx + 1];
     modalNav.innerHTML = `${prev ? `<button data-open="${prev.id}">→ السابق</button>` : ''}${next ? `<button data-open="${next.id}">التالي ←</button>` : ''}`;
     modalNav.style.display = modalNav.innerHTML ? 'flex' : 'none';
     modalNav.style.gridTemplateColumns = '';
@@ -318,6 +356,7 @@ setTimeout(() => document.querySelectorAll('.reveal:not(.in)').forEach((el) => e
 /* ---------- boot ---------- */
 renderFilters();
 render();
+renderVoice();
 renderProjects();
 observeReveals();
 filtersEl.addEventListener('click', (e) => {
