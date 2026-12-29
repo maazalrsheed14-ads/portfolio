@@ -18,13 +18,13 @@ const WORKS = [
   {
     id: 'tawoos-soap', title: 'صابونة الطاووس', cat: 'ads', dur: '٢٤ ث', wide: true,
     featured: true, role: 'توليد وإنتاج',
-    desc: 'إعلان صابون غسيل بمشاهد مولّدة بالـAI: ست بتغسل في حوش بيت سوداني، وبعدها الكلام على الشاشة بيشرح ميزات الصابون.',
+    desc: 'إعلان صابون غسيل بمشاهد بالذكاء الاصطناعي: ست بتغسل في حوش بيت سوداني، وبعدها الكلام على الشاشة بيشرح ميزات الصابون.',
     video: V('tawoos-soap'), poster: P('tawoos-soap'),
   },
   {
     id: 'workshop', title: 'جولة تصنيع — ورشة أثاث ومفروشات', cat: 'content', dur: '٤٩ ث',
     featured: true, role: 'توليد ومونتاج',
-    desc: 'جولة جوّه ورشة أثاث بمشاهد مولّدة بالـAI: أقمشة، خياطة، ستائر، وأثاث جاهز — محتوى ورا الكواليس بيبني ثقة في صفحة العميل.',
+    desc: 'جولة جوّه ورشة أثاث بمشاهد بالذكاء الاصطناعي: أقمشة، خياطة، ستائر، وأثاث جاهز — محتوى ورا الكواليس بيبني ثقة في صفحة العميل.',
     video: V('workshop'), poster: P('workshop'),
   },
   {
@@ -36,7 +36,7 @@ const WORKS = [
   {
     id: 'ghazil-products', title: 'غزيل — سبوت المنتجات', cat: 'ads', dur: '٣٩ ث',
     featured: true, role: 'إنتاج وتنفيذ',
-    desc: 'سبوت منتج نضيف لخط الليمون والفراولة: إضاءة ناعمة وكادرات ثابتة، كله مشاهد مولّدة بالـAI.',
+    desc: 'سبوت منتج نضيف لخط الليمون والفراولة: إضاءة ناعمة وكادرات ثابتة، كله مشاهد بالذكاء الاصطناعي.',
     video: V('ghazil-products'), poster: P('ghazil-products'),
   },
   {
@@ -72,7 +72,7 @@ const WORKS = [
   {
     id: 'sd-launch', title: 'فيلم افتتاح — ٧ ديسمبر', cat: 'content', dur: '١:٠١',
     role: 'فكرة وتنفيذ', featured: true,
-    desc: 'فيلم إطلاق بيبدأ بسؤال «ماذا لو…»، وبعدها مشاهد مولّدة بالـAI لناس في وسط الشغل، وينتهي بكارت البراند. موشن جرافيك في دقيقة واحدة.',
+    desc: 'فيلم إطلاق بيبدأ بسؤال «ماذا لو…»، وبعدها مشاهد بالذكاء الاصطناعي لناس في وسط الشغل، وينتهي بكارت العلامة. موشن جرافيك في دقيقة واحدة.',
     video: V('sd-launch'), poster: P('sd-launch'),
   },
   {
@@ -97,7 +97,7 @@ const WORKS = [
     video: V('vizora-reel'), poster: P('vizora-reel'),
   },
   {
-    id: 'vizora-brand', title: 'إعلان براند فيزورا', cat: 'ads', dur: '٤٠ ث',
+    id: 'vizora-brand', title: 'إعلان علامة فيزورا', cat: 'ads', dur: '٤٠ ث',
     role: 'إنتاج وتنفيذ',
     desc: 'إعلان عن توليد الفيديو بالذكاء الاصطناعي: «في فيزورا، نحوّل الخيال إلى واقع». فصحى، وأسلوب بصري غامق وسينمائي.',
     video: V('vizora-brand'), poster: P('vizora-brand'),
@@ -137,7 +137,7 @@ const WORKS = [
 const PROJECTS = [
   {
     title: 'فيزورا — إنتاج فيديو بالذكاء الاصطناعي', tag: 'مشروعي',
-    desc: 'صفحة بتقدّم إعلانات فيديو للبراندات الصغيرة: ريلز تعليمية بتشرح منطق الإعلان، وإعلان براند بيوضّح القدرة نفسها.',
+    desc: 'صفحة بتقدّم إعلانات فيديو للعلامات الصغيرة: ريلز تعليمية بتشرح منطق الإعلان، وإعلان علامة بيوضّح القدرة نفسها.',
     items: ['vizora-reel', 'vizora-brand'],
   },
   {
@@ -171,10 +171,10 @@ const SONGS = [
   { id: 'o-omr',     group: 'own', label: 'من شغله', title: 'العمر', dur: 187, src: 'assets/audio/o-omr.m4a' },
   { id: 'o-hal',     group: 'own', label: 'من شغله', title: 'حال الدنيا', dur: 165, src: 'assets/audio/o-hal.m4a' },
   { id: 'o-isra',    group: 'own', label: 'أغنية', title: 'إسراء', dur: 152, src: 'assets/audio/o-isra.m4a' },
-  { id: 'm-noha',    group: 'music', label: 'موسيقى بالـAI', title: 'موسيقى نهى', dur: 133, src: 'assets/audio/m-noha.m4a' },
-  { id: 'j-garnier', group: 'jingle', label: 'جنجل إعلاني', title: 'جنجل إعلان — غارنييه', dur: 45, src: 'assets/audio/j-garnier.m4a' },
+  { id: 'm-noha',    group: 'music', label: 'موسيقى بالذكاء الاصطناعي', title: 'موسيقى نهى', dur: 133, src: 'assets/audio/m-noha.m4a' },
+  { id: 'j-garnier', group: 'jingle', label: 'لحن إعلاني', title: 'لحن إعلان — غارنييه', dur: 45, src: 'assets/audio/j-garnier.m4a' },
   { id: 'j-barakat', group: 'jingle', label: 'أغنية إعلانية', title: 'بركات قاسم', dur: 154, src: 'assets/audio/j-barakat.m4a' },
-  { id: 'j-nile',    group: 'jingle', label: 'جنجل موسيقي', title: 'مطعم النيل', dur: 60, src: 'assets/audio/j-nile.m4a' },
+  { id: 'j-nile',    group: 'jingle', label: 'لحن موسيقي', title: 'مطعم النيل', dur: 60, src: 'assets/audio/j-nile.m4a' },
   { id: 'j-ms',      group: 'jingle', label: 'أغنية إعلانية', title: 'إم إس للسفر والسياحة', dur: 113, src: 'assets/audio/j-ms.m4a' },
 ];
 
