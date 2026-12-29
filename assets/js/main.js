@@ -170,7 +170,7 @@ const SONGS = [
   { id: 'o-roh',     group: 'own', label: 'من شغله', title: 'لسة فينا الروح', dur: 363, src: 'assets/audio/o-roh.m4a' },
   { id: 'o-omr',     group: 'own', label: 'من شغله', title: 'العمر', dur: 187, src: 'assets/audio/o-omr.m4a' },
   { id: 'o-hal',     group: 'own', label: 'من شغله', title: 'حال الدنيا', dur: 165, src: 'assets/audio/o-hal.m4a' },
-  { id: 'o-isra',    group: 'other', label: 'أغنية', title: 'إسراء', dur: 152, src: 'assets/audio/o-isra.m4a' },
+  { id: 'o-isra',    group: 'own', label: 'أغنية', title: 'إسراء', dur: 152, src: 'assets/audio/o-isra.m4a' },
   { id: 'm-noha',    group: 'music', label: 'موسيقى بالـAI', title: 'موسيقى نهى', dur: 133, src: 'assets/audio/m-noha.m4a' },
   { id: 'j-garnier', group: 'jingle', label: 'جنجل إعلاني', title: 'جنجل إعلان — غارنييه', dur: 45, src: 'assets/audio/j-garnier.m4a' },
   { id: 'j-barakat', group: 'jingle', label: 'أغنية إعلانية', title: 'بركات قاسم', dur: 154, src: 'assets/audio/j-barakat.m4a' },
@@ -200,7 +200,7 @@ function songRow(s) {
 }
 
 function renderSongs() {
-  const lists = { vo: 'voList', kids: 'songList', nasheed: 'nasheedList', own: 'ownList', other: 'otherList', music: 'musicList', jingle: 'jingleList' };
+  const lists = { vo: 'voList', kids: 'songList', nasheed: 'nasheedList', own: 'ownList', music: 'musicList', jingle: 'jingleList' };
   Object.keys(lists).forEach((g) => {
     const el = document.getElementById(lists[g]);
     if (el) el.innerHTML = SONGS.filter((s) => s.group === g).map(songRow).join('');
