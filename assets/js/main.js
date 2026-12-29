@@ -155,7 +155,7 @@ let currentList = [];
 function cardHTML(w) {
   const wide = w.wide ? ' wide' : '';
   const hero2 = w.id === 'film-ya-waladi' ? ' hero-card' : '';
-  return `<article class="card reveal${hero2}" data-id="${w.id}" tabindex="0" role="button" aria-label="تشغيل ${w.title}">
+  return `<article class="card reveal${hero2}" data-id="${w.id}" data-open="${w.id}" tabindex="0" role="button" aria-label="تشغيل ${w.title}">
     <div class="card-media${wide}">
       <img src="${w.poster}" alt="${w.title}" loading="lazy" decoding="async">
       <span class="card-play"><i>▶</i></span>
@@ -214,13 +214,19 @@ const modalNav = document.getElementById('modalNav');
 let lastFocus = null;
 let epIndex = 0;
 
+function setFallback(src) {
+  const el = document.getElementById('videoFallback');
+  if (el) el.innerHTML = `لو الفيديو ما اشتغل، <a href="${src}" target="_blank" rel="noopener">افتحو من هنا</a>`;
+}
+
 function openWork(id) {
   const w = byId(id);
   if (!w) return;
   lastFocus = document.activeElement;
   epIndex = 0;
   const src = w.episodes ? w.episodes[0].video : w.video;
-  modalPlayer.innerHTML = `<video controls playsinline preload="metadata" poster="${w.poster}" src="${src}"></video>`;
+  modalPlayer.innerHTML = `<video controls playsinline webkit-playsinline preload="auto" poster="${w.poster}" src="${src}"></video>`;
+  setFallback(src);
   modalCat.textContent = CATS[w.cat];
   modalTitle.textContent = w.title;
   modalMeta.textContent = `${w.dur} · ${w.role}`;
@@ -241,7 +247,7 @@ function openWork(id) {
   modal.setAttribute('aria-hidden', 'false');
   document.body.style.overflow = 'hidden';
   const v = modalPlayer.querySelector('video');
-  if (v) v.play().catch(() => {});
+  if (v) { try { v.load(); } catch (e) {} v.play().catch(() => {}); }
 }
 
 function closeModal() {
@@ -265,7 +271,10 @@ document.addEventListener('click', (e) => {
     if (!w) return;
     epIndex = +ep.dataset.ep;
     const v = modalPlayer.querySelector('video');
-    v.src = w.episodes[epIndex].video; v.play().catch(() => {});
+    v.src = w.episodes[epIndex].video;
+    setFallback(w.episodes[epIndex].video);
+    try { v.load(); } catch (e) {}
+    v.play().catch(() => {});
     modalNav.querySelectorAll('button').forEach((b, i) => {
       b.style.borderColor = i === epIndex ? 'var(--gold)' : '';
       b.style.color = i === epIndex ? 'var(--gold)' : '';
