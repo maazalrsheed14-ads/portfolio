@@ -325,7 +325,7 @@ function renderFilters() {
   filtersEl.innerHTML = keys.map((k) => {
     const label = k === 'all' ? 'الكل' : CATS[k];
     const n = k === 'all' ? WORKS.length : k === 'featured' ? WORKS.filter((w) => w.featured).length : WORKS.filter((w) => w.cat === k).length;
-    return `<button class="filter${k === activeCat ? ' active' : ''}" data-cat="${k}">${label} <b style="opacity:.55;font-weight:400">${n}</b></button>`;
+    return `<button class="filter${k === activeCat ? ' active' : ''}" data-cat="${k}">${label} <b style="opacity:.55;font-weight:400">${arNum(n)}</b></button>`;
   }).join('');
 }
 
