@@ -5,10 +5,11 @@ const P = (n) => `assets/poster/${n}.jpg`;
 const CATS = {
   featured: 'المختارة',
   ads: 'إعلانات',
+  film: 'أفلام قصيرة',
   content: 'محتوى وخطط',
   motion: 'موشن جرافيك',
   explain: 'شرح وتوعية',
-  kids: 'رسوم وأطفال',
+  kids: 'رسوم أطفال',
   story: 'أغاني وقصص',
   vo: 'تعليق صوتي',
   vsong: 'أغنية بصوت AI',
@@ -70,7 +71,7 @@ const WORKS = [
     video: V('marah-letter'), poster: P('marah-letter'),
   },
   {
-    id: 'sd-launch', title: 'فيلم افتتاح — ٧ ديسمبر', cat: 'content', dur: '١:٠١',
+    id: 'sd-launch', title: 'فيلم افتتاح — ٧ ديسمبر', cat: 'film', dur: '١:٠١',
     role: 'فكرة وتنفيذ', featured: true,
     desc: 'فيلم إطلاق ببدأ بسؤال «ماذا لو…»، وبعدها مشاهد منتجة بالذكاء الاصطناعي لناس في وسط الشغل، وبينتهي بكارت العلامة. موشن جرافيك في دقيقة واحدة.',
     video: V('sd-launch'), poster: P('sd-launch'),
@@ -127,7 +128,7 @@ const WORKS = [
     video: V('samha-qaalu'), poster: P('samha-qaalu'),
   },
   {
-    id: 'film-ya-waladi', title: 'يا ولدي… لما تكبر', cat: 'story', dur: '٥:٣٣',
+    id: 'film-ya-waladi', title: 'يا ولدي… لما تكبر', cat: 'film', dur: '٥:٣٣',
     role: 'فكرة وسيناريو وتعليق صوتي', wide: true, featured: true,
     desc: 'فيلم شخصي عن جيل كامل: طفولة أوائل الألفينات، وسنوات الحرب، وبعدها الأبوة. مونولوج بصوت واحد، في خمس دقايق ونص من السرد المتواصل.',
     video: V('film-ya-waladi'), poster: P('film-ya-waladi'),
@@ -321,7 +322,7 @@ function render() {
 }
 
 function renderFilters() {
-  const keys = ['all', 'featured', 'ads', 'content', 'motion', 'explain', 'kids', 'story'];
+  const keys = ['all', 'featured', 'ads', 'film', 'content', 'motion', 'explain', 'kids', 'story'];
   filtersEl.innerHTML = keys.map((k) => {
     const label = k === 'all' ? 'الكل' : CATS[k];
     const n = k === 'all' ? WORKS.length : k === 'featured' ? WORKS.filter((w) => w.featured).length : WORKS.filter((w) => w.cat === k).length;
