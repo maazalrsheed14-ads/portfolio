@@ -14,7 +14,7 @@ const CATS = {
 };
 const CAT_KEYS = ['ads', 'reels', 'film', 'motion', 'explain', 'kids'];
 
-/* الأعمال الـ18 — الترتيب مقصود: الإعلانات أولاً، وبعدها يتدرّج التنوع.
+/* الأعمال الـ20 — الترتيب مقصود: الإعلانات أولاً، وبعدها يتدرّج التنوع.
    cats: العمل يقدر ينتمي لأكتر من تصنيف، وأول تصنيف هو الأساسي.
    style: الأسلوب البصري الموجود فعلاً في العمل. */
 const WORKS = [
@@ -138,6 +138,22 @@ const WORKS = [
     short: 'أغنية تعليمية لحرف الباء: باب، بطة، بالون، وبيت.',
     desc: 'أغنية تعليمية لحرف الباء: باب، وبطة، وبالون، وبيت، والحرف بيظهر على ستاند منوّر بين المقاطع. الشخصيات التلاتة نفسها في الفيديو كله.',
     video: V('marah-letter'), poster: P('marah-letter'),
+  },
+  {
+    id: 'janqo', title: 'كفاح الجنقو', cats: ['film'], style: 'واقعي وسينمائي',
+    dur: '٣:٠٦', wide: true, role: 'القصة والسيناريو والمونتاج',
+    credit: 'الأغنية والكليب الرسمي للفنان A.O.A',
+    short: 'قصة مصورة عن رحلة الجنقو وكفاحهم للوصول لأوروبا.',
+    desc: 'قصة مصورة من إعداد معاذ عن رحلة الجنقو للوصول لأوروبا، على أغنية الفنان A.O.A. الأغنية والكليب الرسمي للفنان، ومعاذ عمل القصة والمشاهد والمونتاج.',
+    video: V('janqo'), poster: P('janqo'),
+  },
+  {
+    id: 'sab-elbalad', title: 'ساب البلد', cats: ['film'], style: 'واقعي وسينمائي',
+    dur: '٤:٥٨', wide: true, role: 'القصة والسيناريو والمونتاج',
+    credit: 'الأغنية «ساب البلد» للراحل محمود عبد العزيز',
+    short: 'قصة مصورة عن الوداع والحنين لمن ساب البلد.',
+    desc: 'قصة مصورة من إعداد معاذ عن الوداع والحنين لمن ساب البلد. الأغنية «ساب البلد» للراحل محمود عبد العزيز. معاذ عمل القصة والسيناريو والمونتاج.',
+    video: V('sab-elbalad'), poster: P('sab-elbalad'),
   },
   {
     id: 'samha-qaalu', title: 'السمحة قالو', cats: ['film'], style: 'سرد قصصي',
@@ -331,6 +347,7 @@ function cardHTML(w) {
         <span class="tag">${w.style}</span>
         <span class="meta-line">دور معاذ: ${w.role}</span>
       </div>
+      ${w.credit ? `<p class="card-credit">${w.credit}</p>` : ''}
     </div>
   </article>`;
 }
@@ -396,7 +413,7 @@ function openWork(id) {
   setFallback(src);
   modalCat.textContent = w.cats.map((c) => CATS[c]).join(' · ');
   modalTitle.textContent = w.title;
-  modalMeta.textContent = `${w.dur} · ${w.style} · دور معاذ: ${w.role}`;
+  modalMeta.textContent = `${w.dur} · ${w.style} · دور معاذ: ${w.role}` + (w.credit ? ` · ${w.credit}` : '');
   modalDesc.textContent = w.desc;
   if (w.episodes) {
     modalNav.innerHTML = w.episodes.map((e, i) =>

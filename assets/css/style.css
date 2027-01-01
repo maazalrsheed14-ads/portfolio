@@ -160,6 +160,7 @@ p{margin:0 0 1em}
 .card-meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px;font-size:12.5px;color:#a9a69e}
 .tag{display:inline-block;padding:3px 9px;border-radius:999px;border:1px solid rgba(255,255,255,.16);color:#d6d3cb;font-size:11.5px;line-height:1.5}
 .meta-line{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.card-body .card-credit{margin:7px 0 0;font-size:12px;color:var(--gold);line-height:1.5}
 .chip{display:inline-block;padding:4px 10px;border-radius:999px;background:var(--gold-dim);color:var(--gold);font-size:12px;font-weight:700}
 .dot{width:3px;height:3px;border-radius:50%;background:currentColor;opacity:.6}
 
