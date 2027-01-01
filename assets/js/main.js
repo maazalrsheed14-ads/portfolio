@@ -2,135 +2,155 @@
 const V = (n) => `assets/video/${n}.mp4`;
 const P = (n) => `assets/poster/${n}.jpg`;
 
+/* ست تصنيفات + «الكل» */
 const CATS = {
-  featured: 'المختارة',
-  ads: 'إعلانات',
-  film: 'أفلام قصيرة',
-  content: 'محتوى وخطط',
-  motion: 'موشن جرافيك',
-  explain: 'شرح وتوعية',
-  kids: 'رسوم أطفال',
-  story: 'أغاني وقصص',
-  vo: 'تعليق صوتي',
-  vsong: 'أغنية بصوت AI',
+  all:     'الكل',
+  ads:     'الإعلانات التجارية',
+  reels:   'الريلز ومحتوى السوشيال ميديا',
+  film:    'الأفلام والقصص',
+  motion:  'الموشن جرافيك والأنيميشن',
+  explain: 'الشرح والتوعية',
+  kids:    'الأغاني ومحتوى الأطفال',
 };
+const CAT_KEYS = ['ads', 'reels', 'film', 'motion', 'explain', 'kids'];
 
+/* الأعمال الـ18 — الترتيب مقصود: الإعلانات أولاً، وبعدها يتدرّج التنوع.
+   cats: العمل يقدر ينتمي لأكتر من تصنيف، وأول تصنيف هو الأساسي.
+   style: الأسلوب البصري الموجود فعلاً في العمل. */
 const WORKS = [
   {
-    id: 'tawoos-soap', title: 'صابونة الطاووس', cat: 'ads', dur: '٢٤ ث', wide: true,
-    featured: true, role: 'إنتاج وتوليد المشاهد',
+    id: 'tawoos-soap', title: 'إعلان صابونة الطاووس', cats: ['ads'], style: 'واقعي وسينمائي',
+    dur: '٢٤ ث', wide: true, role: 'إنتاج وتوليد المشاهد',
+    short: 'ست في حوش بيت سوداني، والغسيل على الحبل، وبعدها علبة الطاووس ومميزاتها.',
     desc: 'ست بتغسل هدومها في حوش بيت سوداني، والغسيل منتشر على الحبل، وبعدها تظهر علبة صابون الطاووس ومميزاتها: حجم كبير، رغوة، وريحة. الإعلان بيقفل بجملة «الطاووس، غسيلك عندو حكاية».',
     video: V('tawoos-soap'), poster: P('tawoos-soap'),
   },
   {
-    id: 'workshop', title: 'جولة تصنيع — ورشة أثاث ومفروشات', cat: 'content', dur: '٤٩ ث',
-    featured: true, role: 'إنتاج ومونتاج',
-    desc: 'جولة مع نهى في ورشة نجارة: بتتابع التصنيع مع العمال، وبتشوف التغليف، والتسليم بالعربة، وبعدها لقطات للأثاث الجاهز زي الدولاب والمرايا. محتوى من خلف الكواليس بيوضح المشوار لحدي ما القطعة توصل.',
-    video: V('workshop'), poster: P('workshop'),
-  },
-  {
-    id: 'ghazil-shea', title: 'إعلان زبدة الشيا — غزيل', cat: 'ads', dur: '٤١ ث',
-    role: 'إنتاج وتنفيذ', featured: true,
+    id: 'ghazil-shea', title: 'إعلان زبدة الشيا — غزيل', cats: ['ads'], style: 'واقعي وسينمائي',
+    dur: '٤١ ث', role: 'إنتاج وتنفيذ',
+    short: 'أم وبنتها في البيت، وشجرة الشيا في السافانا، والزبدة بعد الخفق.',
     desc: 'إعلان زبدة الشيا: أم وبنتها في البيت، وبعدها شجرة الشيا وثمارها في السافانا، والزبدة بعد الخفق، وبينتهي بعرض منتجات غزيل.',
     video: V('ghazil-shea'), poster: P('ghazil-shea'),
   },
   {
-    id: 'ghazil-products', title: 'غزيل — سبوت المنتجات', cat: 'ads', dur: '٣٩ ث',
-    featured: true, role: 'إنتاج وتنفيذ',
+    id: 'ghazil-products', title: 'غزيل — سبوت المنتجات', cats: ['ads'], style: 'إعلاني وتجاري',
+    dur: '٣٩ ث', role: 'إنتاج وتنفيذ',
+    short: 'لقطات قريبة لزبدة غزيل وهي بتتخفق، وبعدها العلب بأنواعها.',
     desc: 'لقطات قريبة لزبدة غزيل وهي بتتخفق، وبعدها العلب: زبدة الليمون، وزبدة الفراولة للمناطق الحساسة، وزبدة الشيا. وفي الآخر اسم غزيل ورقم التواصل.',
     video: V('ghazil-products'), poster: P('ghazil-products'),
   },
   {
-    id: 'arabi-bank', title: 'عربي واضح — تحديث البيانات في موقع البنك', cat: 'explain', dur: '٣:٤٧',
-    featured: true, role: 'فكرة وتنفيذ',
-    desc: 'شرح خطوة بخطوة لتحديث بيانات حسابك في بنك الخرطوم من الموقع الرسمي، جوّه موبايل مرسوم: البحث، وتسجيل الدخول ورمز التحقق، وتصوير الوجه، ورفع الإثبات، لحدي إرسال الطلب. وبيبدأ بتحذير من الروابط المزيفة.',
-    video: V('arabi-bank'), poster: P('arabi-bank'),
-  },
-  {
-    id: 'arabi-receipt', title: 'عربي واضح — إيصال تحويل مزيف', cat: 'explain', dur: '١:١٦',
-    role: 'فكرة وتنفيذ', featured: true,
-    desc: 'شرح لكيف تعرف إشعار التحويل الأصلي من المزور: تطبيق بيطلّع إشعارات بتشبه إشعار بنكك، والفرق بيبان في زرار «إضافة» وزرار «تحميل». ومعاه مشهد لصاحب بقالة مستلم إشعار.',
-    video: V('arabi-receipt'), poster: P('arabi-receipt'),
-  },
-  {
-    id: 'arabi-id', title: 'عربي واضح — احتيال الرقم القومي', cat: 'explain', dur: '٣٣ ث',
-    role: 'فكرة وتنفيذ',
-    desc: 'تحذير من محتال بيعرض في فيسبوك وتيك توك إنه يحدّث ليك الرقم الوطني مقابل قروش، ويطلب صورة هويتك. التحديث بيتم في السجل المدني بس، والفيديو بيطلب منك تشاركه مع أهلك.',
-    video: V('arabi-id'), poster: P('arabi-id'),
-  },
-  {
-    id: 'marah-colors', title: 'شلة مرح — مغامرة الألوان', cat: 'kids', dur: '٢:٠٦',
-    role: 'فكرة وإنتاج', wide: true, featured: true,
-    desc: 'أغنية ألوان مع شلة مرح: قوس قزح، وبالونات، وشاطئ، وملعب، وزهور بنفسجية، والشخصيات التلاتة ثابتة في كل مشهد. الأغنية بتعلّم الأحمر والأصفر والأزرق والأخضر والبرتقالي والبنفسجي.',
-    video: V('marah-colors'), poster: P('marah-colors'),
-  },
-  {
-    id: 'marah-letter', title: 'شلة مرح — حرف الباء', cat: 'kids', dur: '٢:٢١',
-    role: 'فكرة وإنتاج', wide: true,
-    desc: 'أغنية تعليمية لحرف الباء: باب، وبطة، وبالون، وبيت، والحرف بيظهر على ستاند منوّر بين المقاطع. الشخصيات التلاتة نفسها في الفيديو كله.',
-    video: V('marah-letter'), poster: P('marah-letter'),
-  },
-  {
-    id: 'sd-launch', title: 'فيلم افتتاح — ٧ ديسمبر', cat: 'film', dur: '١:٠١',
-    role: 'فكرة وتنفيذ', featured: true,
-    desc: 'ريل إطلاق سودان ديجيتال: بيبدأ بسؤال «نحن منو؟»، وبعدها كروت موشن جرافيك عن الأقسام (تصميم، محتوى، فيديو، برمجة) مع لقطات من الشغل، وبينتهي بشعار الوكالة وموعد ٧ ديسمبر.',
-    video: V('sd-launch'), poster: P('sd-launch'),
-  },
-  {
-    id: 'sd-week', title: 'تنفيذ خطة محتوى أسبوع كامل', cat: 'content', dur: '٧ فيديوهات',
-    role: 'تنفيذ وإنتاج', featured: true,
-    desc: 'سلسلة سبع فيديوهات لخطة محتوى أسبوع: كل واحد بيشرح خدمة (التصميم، إدارة الصفحات، تحليل المواقع)، وبينتهي بسؤال أو دعوة للتعليق. الأفكار جات من الجهة، وأنا نفّذتها زي ما اتحددت.',
-    video: V('sd-week-3'), poster: P('sd-week-3'),
-    episodes: [
-      { title: '١ — مشروعك محتاج شنو عشان يتطور؟', video: V('sd-week-1') },
-      { title: '٢ — اختار الخدمة المناسبة لمشروعك', video: V('sd-week-2') },
-      { title: '٣ — شنو بتقدم ليك إدارة الصفحات؟', video: V('sd-week-3') },
-      { title: '٤ — مشروعك محتاج هوية بصرية جديدة؟', video: V('sd-week-4') },
-      { title: '٥ — بنبدأ العمل معاك كيف؟', video: V('sd-week-5') },
-      { title: '٦ — اسأل الفريق', video: V('sd-week-6') },
-      { title: '٧ — عندك فكرة وعايز تطوّرها رقمي؟', video: V('sd-week-7') },
-    ],
-  },
-  {
-    id: 'vizora-reel', title: 'أول تلاتة ثواني', cat: 'motion', dur: '٣٣ ث',
-    role: 'فكرة وصوت وتنفيذ',
-    desc: 'ريل تعليمي عن أول تلاتة ثواني في الإعلان: لازم تبدأ بمشكلة، أو نتيجة، أو حاجة غريبة توقّف الزول. بصوت معاذ وباللهجة السودانية، وبينتهي بشعار فيزورا ودعوة للمتابعة.',
-    video: V('vizora-reel'), poster: P('vizora-reel'),
-  },
-  {
-    id: 'vizora-brand', title: 'إعلان علامة فيزورا', cat: 'ads', dur: '٤٠ ث',
-    role: 'إنتاج وتنفيذ',
+    id: 'vizora-brand', title: 'إعلان علامة فيزورا', cats: ['ads'], style: 'إعلاني وتجاري',
+    dur: '٤٠ ث', role: 'إنتاج وتنفيذ',
+    short: 'لقطات سريعة وتعليق فصحى: «في فايزورا نحوّل الخيال إلى واقع مرئي».',
     desc: 'إعلان فيزورا: لقطات سريعة لعصير، ونش، ومشاهد خيالية، وورشة، ووجه روبوت، مع تعليق بالفصحى «في فايزورا نحوّل الخيال إلى واقع مرئي»، وبينتهي بشعار فيزورا.',
     video: V('vizora-brand'), poster: P('vizora-brand'),
   },
   {
-    id: 'mstravel', title: 'إعلان MS Travel & Tourism', cat: 'ads', dur: '١:٢٢',
-    role: 'إنتاج وتنفيذ',
+    id: 'mstravel', title: 'إعلان MS Travel & Tourism', cats: ['ads'], style: 'إعلاني وتجاري',
+    dur: '١:٢٢', role: 'إنتاج وتنفيذ',
+    short: 'إعلان سفر على أغنية العميل: مطار، بحر، شوارع قديمة، وجبال.',
     desc: 'إعلان سفر على أغنية العميل: مطار وطيران، وبحر وجزر، وشوارع قديمة، وجبال، لحدي شعار MS Travel & Tourism. المونتاج ماشي مع كلمات الأغنية، والأغنية بتقفل على «العالم بين يديك».',
     video: V('mstravel'), poster: P('mstravel'),
   },
   {
-    id: 'chatgpt-canva', title: 'ربط ChatGPT بـ Canva للتصميم', cat: 'explain', dur: '١:١٠',
-    role: 'إعداد وتنفيذ',
-    desc: 'شرح عملي لربط ChatGPT بـ Canva: الخطوات على الشاشة من الإعدادات لحدي الربط، وبعدها مثال لتصميم إعلان عطر من الصورة والنص لحدي التصميم القابل للتعديل.',
-    video: V('chatgpt-canva'), poster: P('chatgpt-canva'),
+    id: 'sd-launch', title: 'فيلم افتتاح السودان ديجيتال — ٧ ديسمبر', cats: ['film', 'motion'], style: 'موشن جرافيك',
+    dur: '١:٠١', role: 'فكرة وتنفيذ',
+    short: 'ريل إطلاق سودان ديجيتال: «نحن منو؟» وكروت الأقسام، وشعار الوكالة.',
+    desc: 'ريل إطلاق سودان ديجيتال: بيبدأ بسؤال «نحن منو؟»، وبعدها كروت موشن جرافيك عن الأقسام (تصميم، محتوى، فيديو، برمجة) مع لقطات من الشغل، وبينتهي بشعار الوكالة وموعد ٧ ديسمبر.',
+    video: V('sd-launch'), poster: P('sd-launch'),
   },
   {
-    id: 'sd-mistakes', title: '٣ أخطاء بتضر صفحتك', cat: 'content', dur: '٢٥ ث',
-    role: 'فكرة وتنفيذ',
+    id: 'vizora-reel', title: 'أول تلاتة ثواني', cats: ['reels', 'motion'], style: 'موشن جرافيك',
+    dur: '٣٣ ث', role: 'فكرة وصوت وتنفيذ',
+    short: 'ريل تعليمي عن أول تلاتة ثواني في الإعلان، بصوت معاذ بالسوداني.',
+    desc: 'ريل تعليمي عن أول تلاتة ثواني في الإعلان: لازم تبدأ بمشكلة، أو نتيجة، أو حاجة غريبة توقّف الزول. بصوت معاذ وباللهجة السودانية، وبينتهي بشعار فيزورا ودعوة للمتابعة.',
+    video: V('vizora-reel'), poster: P('vizora-reel'),
+  },
+  {
+    id: 'sd-week', title: 'تنفيذ خطة محتوى السودان ديجيتال الأسبوعية', cats: ['reels', 'explain'], style: 'فيديو توضيحي',
+    dur: '٧ فيديوهات', role: 'تنفيذ وإنتاج',
+    short: 'سبع فيديوهات لخطة محتوى أسبوع، كل واحد بيشرح خدمة.',
+    desc: 'سلسلة سبع فيديوهات لخطة محتوى أسبوع: كل واحد بيشرح خدمة (التصميم، إدارة الصفحات، تحليل المواقع)، وبينتهي بسؤال أو دعوة للتعليق. الأفكار جات من الجهة، وأنا نفّذتها زي ما اتحددت.',
+    video: V('sd-week-3'), poster: P('sd-week-3'),
+    episodes: [
+      { title: '١ — مشروعك محتاج شنو عشان يتطور؟', video: V('sd-week-1'), poster: P('sd-week-1') },
+      { title: '٢ — اختار الخدمة المناسبة لمشروعك', video: V('sd-week-2'), poster: P('sd-week-2') },
+      { title: '٣ — شنو بتقدم ليك إدارة الصفحات؟', video: V('sd-week-3'), poster: P('sd-week-3') },
+      { title: '٤ — مشروعك محتاج هوية بصرية جديدة؟', video: V('sd-week-4'), poster: P('sd-week-4') },
+      { title: '٥ — بنبدأ العمل معاك كيف؟', video: V('sd-week-5'), poster: P('sd-week-5') },
+      { title: '٦ — اسأل الفريق', video: V('sd-week-6'), poster: P('sd-week-6') },
+      { title: '٧ — عندك فكرة وعايز تطوّرها رقمي؟', video: V('sd-week-7'), poster: P('sd-week-7') },
+    ],
+  },
+  {
+    id: 'workshop', title: 'جولة تصنيع — ورشة الأثاث والمفروشات', cats: ['reels'], style: 'واقعي وسينمائي',
+    dur: '٤٩ ث', role: 'إنتاج ومونتاج',
+    short: 'جولة مع نهى في ورشة النجارة: التصنيع، والتغليف، والتسليم، والأثاث الجاهز.',
+    desc: 'جولة مع نهى في ورشة نجارة: بتتابع التصنيع مع العمال، وبتشوف التغليف، والتسليم بالعربة، وبعدها لقطات للأثاث الجاهز زي الدولاب والمرايا. محتوى من خلف الكواليس بيوضح المشوار لحدي ما القطعة توصل.',
+    video: V('workshop'), poster: P('workshop'),
+  },
+  {
+    id: 'sd-mistakes', title: '٣ أخطاء بتضر صفحتك', cats: ['reels', 'explain'], style: 'فيديو توضيحي',
+    dur: '٢٥ ث', role: 'فكرة وتنفيذ',
+    short: 'تلاتة أخطاء بتضر حساب مشروعك، ودعوة للتواصل.',
     desc: 'تلاتة أخطاء بتضر حساب مشروعك: النشر من غير خطة، وهوية بصرية ما ثابتة، وإهمال الرد على الجمهور. وبينتهي بدعوة للتواصل بكلمة «قسم رقمي».',
     video: V('sd-mistakes'), poster: P('sd-mistakes'),
   },
   {
-    id: 'samha-qaalu', title: 'السمحة قالو', cat: 'story', dur: '٤:٤٩',
-    role: 'سيناريو ومشاهد', wide: true,
+    id: 'arabi-bank', title: 'عربي واضح — تحديث البيانات في موقع البنك', cats: ['explain'], style: 'فيديو توضيحي',
+    dur: '٣:٤٧', role: 'فكرة وتنفيذ',
+    short: 'تحديث بيانات حسابك في بنك الخرطوم من الموقع الرسمي، خطوة بخطوة.',
+    desc: 'شرح خطوة بخطوة لتحديث بيانات حسابك في بنك الخرطوم من الموقع الرسمي، جوّه موبايل مرسوم: البحث، وتسجيل الدخول ورمز التحقق، وتصوير الوجه، ورفع الإثبات، لحدي إرسال الطلب. وبيبدأ بتحذير من الروابط المزيفة.',
+    video: V('arabi-bank'), poster: P('arabi-bank'),
+  },
+  {
+    id: 'arabi-receipt', title: 'عربي واضح — إيصال تحويل مزيف', cats: ['explain'], style: 'فيديو توضيحي',
+    dur: '١:١٦', role: 'فكرة وتنفيذ',
+    short: 'كيف تعرف إشعار التحويل الأصلي من المزور.',
+    desc: 'شرح لكيف تعرف إشعار التحويل الأصلي من المزور: تطبيق بيطلّع إشعارات بتشبه إشعار بنكك، والفرق بيبان في زرار «إضافة» وزرار «تحميل». ومعاه مشهد لصاحب بقالة مستلم إشعار.',
+    video: V('arabi-receipt'), poster: P('arabi-receipt'),
+  },
+  {
+    id: 'arabi-id', title: 'عربي واضح — احتيال الرقم القومي', cats: ['explain'], style: 'فيديو توضيحي',
+    dur: '٣٣ ث', role: 'فكرة وتنفيذ',
+    short: 'تحذير من محتال بيطلب صورة هويتك مقابل تحديث الرقم الوطني.',
+    desc: 'تحذير من محتال بيعرض في فيسبوك وتيك توك إنه يحدّث ليك الرقم الوطني مقابل قروش، ويطلب صورة هويتك. التحديث بيتم في السجل المدني بس، والفيديو بيطلب منك تشاركه مع أهلك.',
+    video: V('arabi-id'), poster: P('arabi-id'),
+  },
+  {
+    id: 'chatgpt-canva', title: 'ربط ChatGPT بـ Canva', cats: ['explain'], style: 'فيديو توضيحي',
+    dur: '١:١٠', role: 'إعداد وتنفيذ',
+    short: 'ربط ChatGPT بـ Canva خطوة بخطوة، ومثال تصميم إعلان عطر.',
+    desc: 'شرح عملي لربط ChatGPT بـ Canva: الخطوات على الشاشة من الإعدادات لحدي الربط، وبعدها مثال لتصميم إعلان عطر من الصورة والنص لحدي التصميم القابل للتعديل.',
+    video: V('chatgpt-canva'), poster: P('chatgpt-canva'),
+  },
+  {
+    id: 'marah-colors', title: 'شلة مرح — مغامرة الألوان', cats: ['kids'], style: 'كرتوني ثلاثي الأبعاد',
+    dur: '٢:٠٦', wide: true, role: 'فكرة وإنتاج',
+    short: 'أغنية ألوان مع شلة مرح: قوس قزح، بالونات، شاطئ، وملعب.',
+    desc: 'أغنية ألوان مع شلة مرح: قوس قزح، وبالونات، وشاطئ، وملعب، وزهور بنفسجية، والشخصيات التلاتة ثابتة في كل مشهد. الأغنية بتعلّم الأحمر والأصفر والأزرق والأخضر والبرتقالي والبنفسجي.',
+    video: V('marah-colors'), poster: P('marah-colors'),
+  },
+  {
+    id: 'marah-letter', title: 'شلة مرح — حرف الباء', cats: ['kids'], style: 'كرتوني ثلاثي الأبعاد',
+    dur: '٢:٢١', wide: true, role: 'فكرة وإنتاج',
+    short: 'أغنية تعليمية لحرف الباء: باب، بطة، بالون، وبيت.',
+    desc: 'أغنية تعليمية لحرف الباء: باب، وبطة، وبالون، وبيت، والحرف بيظهر على ستاند منوّر بين المقاطع. الشخصيات التلاتة نفسها في الفيديو كله.',
+    video: V('marah-letter'), poster: P('marah-letter'),
+  },
+  {
+    id: 'samha-qaalu', title: 'السمحة قالو', cats: ['film'], style: 'سرد قصصي',
+    dur: '٤:٤٩', wide: true, role: 'سيناريو ومشاهد',
+    short: 'القصة الحقيقية لأغنية «السمحة قالو»، سيناريو ومشاهد متزامنة مع الأغنية.',
     desc: 'اشتغلت على القصة الحقيقية للأغنية وحوّلتها لسيناريو ومشاهد متزامنة مع الأغنية «السمحة قالو» للفنان الراحل مصطفى سيد أحمد.',
     video: V('samha-qaalu'), poster: P('samha-qaalu'),
   },
   {
-    id: 'film-ya-waladi', title: 'يا ولدي… لما تكبر', cat: 'film', dur: '٥:٣٣',
-    role: 'فكرة وسيناريو وتعليق صوتي', wide: true, featured: true,
-    desc: 'مونولوج بصوت واحد عن جيل بداية الألفينات: الطفولة واللعب في الشوارع، وبعدها الأزمات والحرب، وبعدها الأبوة. خمس دقايق ونص من السرد المتواصل.',
+    id: 'film-ya-waladi', title: 'يا ولدي… لما تكبر', cats: ['film'], style: 'سرد قصصي',
+    dur: '٥:٣٣', wide: true, role: 'فكرة وسيناريو وتعليق صوتي',
+    short: 'مونولوج بصوت واحد عن جيل بداية الألفينات: الطفولة، والحرب، والأبوة.',
+    desc: 'مونولوج بصوت واحد عن جيل بداية الألفينات: الطفولة واللعب في الشوارع، وبعدها الأزمات والحرب، وبعدها الأبوة. صور وصوت مجتمعين مع موسيقى، مش مشاهد متحركة متكاملة.',
     video: V('film-ya-waladi'), poster: P('film-ya-waladi'),
   },
 ];
@@ -293,40 +313,42 @@ const projectsList = document.getElementById('projectsList');
 let activeCat = 'all';
 let currentList = [];
 
+const inCat = (w, c) => c === 'all' || (w.cats || []).indexOf(c) !== -1;
+
 function cardHTML(w) {
   const wide = w.wide ? ' wide' : '';
-  const hero2 = w.id === 'film-ya-waladi' ? ' hero-card' : '';
-  return `<article class="card reveal${hero2}" data-id="${w.id}" data-open="${w.id}" tabindex="0" role="button" aria-label="تشغيل ${w.title}">
+  return `<article class="card reveal" data-id="${w.id}" data-open="${w.id}" tabindex="0" role="button" aria-label="تشغيل ${w.title}">
     <div class="card-media${wide}">
       <img src="${w.poster}" alt="${w.title}" loading="lazy" decoding="async">
       <span class="card-play"><i>▶</i></span>
+      <span class="card-dur">${w.dur}</span>
     </div>
     <div class="card-body">
+      <span class="chip">${CATS[w.cats[0]]}</span>
       <h3>${w.title}</h3>
-      <p>${w.desc.split('. ')[0].replace(/\.+$/,'')}.</p>
+      <p>${w.short}</p>
       <div class="card-meta">
-        <span class="chip">${CATS[w.cat]}</span>
-        <span class="meta-line">${w.dur}${w.role ? " · " + w.role : ""}</span>
+        <span class="tag">${w.style}</span>
+        <span class="meta-line">دور معاذ: ${w.role}</span>
       </div>
     </div>
   </article>`;
 }
 
 function render() {
-  const list = activeCat === 'all' ? WORKS
-    : activeCat === 'featured' ? WORKS.filter((w) => w.featured)
-    : WORKS.filter((w) => w.cat === activeCat);
+  const list = WORKS.filter((w) => inCat(w, activeCat));
   currentList = list;
   grid.innerHTML = list.map(cardHTML).join('');
+  const countEl = document.getElementById('gridCount');
+  if (countEl) countEl.textContent = arNum(list.length);
   observeReveals();
 }
 
 function renderFilters() {
-  const keys = ['all', 'featured', 'ads', 'film', 'content', 'motion', 'explain', 'kids', 'story'];
+  const keys = ['all'].concat(CAT_KEYS);
   filtersEl.innerHTML = keys.map((k) => {
-    const label = k === 'all' ? 'الكل' : CATS[k];
-    const n = k === 'all' ? WORKS.length : k === 'featured' ? WORKS.filter((w) => w.featured).length : WORKS.filter((w) => w.cat === k).length;
-    return `<button class="filter${k === activeCat ? ' active' : ''}" data-cat="${k}">${label} <b style="opacity:.55;font-weight:400">${arNum(n)}</b></button>`;
+    const n = WORKS.filter((w) => inCat(w, k)).length;
+    return `<button class="filter${k === activeCat ? ' active' : ''}" data-cat="${k}" role="tab" aria-selected="${k === activeCat}">${CATS[k]} <b>${arNum(n)}</b></button>`;
   }).join('');
 }
 
@@ -372,9 +394,9 @@ function openWork(id) {
   const src = w.episodes ? w.episodes[0].video : w.video;
   modalPlayer.innerHTML = `<video controls playsinline webkit-playsinline preload="auto" poster="${w.poster}" src="${src}"></video>`;
   setFallback(src);
-  modalCat.textContent = CATS[w.cat];
+  modalCat.textContent = w.cats.map((c) => CATS[c]).join(' · ');
   modalTitle.textContent = w.title;
-  modalMeta.textContent = `${w.dur}${w.role ? ' · ' + w.role : ''}`;
+  modalMeta.textContent = `${w.dur} · ${w.style} · دور معاذ: ${w.role}`;
   modalDesc.textContent = w.desc;
   if (w.episodes) {
     modalNav.innerHTML = w.episodes.map((e, i) =>
@@ -424,9 +446,11 @@ document.addEventListener('click', (e) => {
     const w = WORKS.find((x) => x.episodes && modalTitle.textContent === x.title);
     if (!w) return;
     epIndex = +ep.dataset.ep;
+    const item = w.episodes[epIndex];
     const v = modalPlayer.querySelector('video');
-    v.src = w.episodes[epIndex].video;
-    setFallback(w.episodes[epIndex].video);
+    v.src = item.video;
+    if (item.poster) v.setAttribute('poster', item.poster);
+    setFallback(item.video);
     try { v.load(); } catch (e) {}
     v.play().catch(() => {});
     modalNav.querySelectorAll('button').forEach((b, i) => {
@@ -473,7 +497,11 @@ filtersEl.addEventListener('click', (e) => {
   const b = e.target.closest('.filter');
   if (!b) return;
   activeCat = b.dataset.cat;
-  filtersEl.querySelectorAll('.filter').forEach((f) => f.classList.toggle('active', f === b));
+  filtersEl.querySelectorAll('.filter').forEach((f) => {
+    const on = f === b;
+    f.classList.toggle('active', on);
+    f.setAttribute('aria-selected', String(on));
+  });
   render();
 });
 
